@@ -37,30 +37,6 @@
   }
   .wrap{width:100%; max-width:920px;}
 
-  /* Avís file:// */
-  .file-warning{
-    background:linear-gradient(135deg,#ffe4e6,#fecdd3);
-    border:2px solid var(--accent);
-    border-radius:14px;
-    padding:20px;
-    margin-bottom:18px;
-    box-shadow:var(--shadow);
-  }
-  .file-warning h3{
-    margin:0 0 10px 0; color:var(--accent-dark);
-    font-size:18px; display:flex; align-items:center; gap:8px;
-  }
-  .file-warning p{
-    margin:8px 0; color:var(--ink); font-size:14px; line-height:1.5;
-  }
-  .file-warning ol{
-    margin:10px 0; padding-left:22px; color:var(--ink); font-size:14px; line-height:1.6;
-  }
-  .file-warning code{
-    background:rgba(200,16,46,.12); padding:2px 6px; border-radius:4px;
-    font-size:13px; color:var(--accent-dark);
-  }
-
   header{
     display:flex; align-items:center; justify-content:space-between;
     gap:12px; margin-bottom:18px;
@@ -378,28 +354,6 @@
 <body>
 <div class="wrap">
 
-  <!-- Avís que només apareix si s'obre amb file:// -->
-  <div id="fileWarning" class="file-warning hidden">
-    <h3>⚠️ Has d'obrir aquesta pàgina des d'internet, no des del disc</h3>
-    <p>
-      Estàs obrint el fitxer directament des del teu ordinador
-      (<code>file:///C:/...</code>). Els QR generats aquí apunten a
-      <strong>rutes del teu disc</strong> que el mòbil no pot obrir mai.
-    </p>
-    <p><strong>Com solucionar-ho (30 segons):</strong></p>
-    <ol>
-      <li>Ves a <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a></li>
-      <li>Arrossega aquest fitxer HTML a la zona de drop</li>
-      <li>Netlify et donarà una URL pública (tipus <code>https://xxx.netlify.app/fitxer.html</code>)</li>
-      <li><strong>Obre aquesta URL</strong> al teu ordinador i genera els cartrons des d'allà</li>
-      <li>Ara els QR apuntaran a una URL d'internet que el mòbil sí pot obrir</li>
-    </ol>
-    <p style="font-size:12px; color:var(--ink-soft); font-style:italic;">
-      Nota: pots seguir provant el tauler i el cartró del mestre aquí, però els QR no funcionaran
-      fins que no obris la pàgina des d'un servidor web.
-    </p>
-  </div>
-
   <!-- =====================  MODE TAULER  ===================== -->
   <div id="modeTauler" class="hidden">
     <header>
@@ -526,9 +480,6 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>toastEl.classList.remove("show"), 2400);
 }
-
-/* Detecció de file:// */
-const IS_FILE = location.protocol === "file:";
 
 /* =========================================================
    VEU I CANTS ESPECIALS (CATALÀ)
@@ -682,10 +633,6 @@ function assignarFiles(colCounts, rng){
    ========================================================= */
 const params = new URLSearchParams(location.search);
 const seedParam = params.get("s");
-
-if(IS_FILE){
-  $("fileWarning").classList.remove("hidden");
-}
 
 if(seedParam){
   iniciarModeJugador(parseInt(seedParam, 10));
@@ -868,10 +815,6 @@ function iniciarModeTauler(){
 
   /* ----- Generació de cartrons + QR ----- */
   $("btnGenCartrons").addEventListener("click", ()=>{
-    if(IS_FILE){
-      toast("⚠️ Estàs a file:// — els QR no funcionaran. Publica el fitxer primer!");
-      return;
-    }
 
     const n = Math.max(1, Math.min(29, parseInt($("numPlayers").value)||3));
     const listEl = $("cartronsList");
