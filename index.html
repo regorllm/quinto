@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Quinto Català</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#efe8d6;
+    --card:#ffffff;
+    --card-line:#e2d9c2;
+    --ink:#2a2418;
+    --ink-soft:#6b6252;
+    --accent:#c8102e;
+    --accent-dark:#8f0a20;
+    --gold:#d4a017;
+    --gold-soft:#f5e6b8;
+    --ok:#2e7d32;
+    --line:#c9bd9f;
+    --shadow:0 8px 24px rgba(60,40,10,.12);
+    --shadow-strong:0 12px 30px rgba(60,40,10,.2);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; min-height:100%;}
+  body{
+    font-family:"Georgia","Times New Roman",serif;
+    background:
+      radial-gradient(circle at 10% -10%, #fff8e6 0%, transparent 50%),
+      radial-gradient(circle at 120% 110%, #f3e6c4 0%, transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    padding:16px;
+    display:flex; justify-content:center;
+    min-height:100vh;
+  }
+  .wrap{width:100%; max-width:920px;}
+
+  /* Avís file:// */
+  .file-warning{
+    background:linear-gradient(135deg,#ffe4e6,#fecdd3);
+    border:2px solid var(--accent);
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+  }
+  .file-warning h3{
+    margin:0 0 10px 0; color:var(--accent-dark);
+    font-size:18px; display:flex; align-items:center; gap:8px;
+  }
+  .file-warning p{
+    margin:8px 0; color:var(--ink); font-size:14px; line-height:1.5;
+  }
+  .file-warning ol{
+    margin:10px 0; padding-left:22px; color:var(--ink); font-size:14px; line-height:1.6;
+  }
+  .file-warning code{
+    background:rgba(200,16,46,.12); padding:2px 6px; border-radius:4px;
+    font-size:13px; color:var(--accent-dark);
+  }
+
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; margin-bottom:18px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand .logo{
+    width:46px;height:46px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    display:grid;place-items:center;
+    font-weight:900;color:#fff;font-size:24px;
+    box-shadow:0 6px 16px rgba(200,16,46,.3);
+  }
+  .brand h1{margin:0; font-size:22px; letter-spacing:.5px;}
+  .brand small{color:var(--ink-soft); font-size:12px; font-style:italic;}
+  .badge{
+    background:var(--card); border:1px solid var(--card-line);
+    padding:6px 14px; border-radius:999px; font-size:12px;
+    color:var(--ink-soft); font-weight:600; box-shadow:0 2px 6px rgba(60,40,10,.06);
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:14px;
+    padding:20px;
+    box-shadow:var(--shadow);
+    margin-bottom:16px;
+    position:relative;
+  }
+  .card h2{
+    margin:0 0 14px 0; font-size:16px; letter-spacing:.4px;
+    color:var(--accent); text-transform:uppercase; font-weight:700;
+    border-bottom:2px solid var(--gold-soft); padding-bottom:8px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .spacer{flex:1;}
+
+  button{
+    font:inherit; cursor:pointer; border:none; border-radius:10px;
+    padding:12px 18px; font-weight:700; letter-spacing:.3px;
+    transition:transform .08s ease, filter .15s ease, background .2s;
+    color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    box-shadow:0 4px 12px rgba(200,16,46,.25);
+    font-family:Georgia,serif;
+  }
+  button:hover{filter:brightness(1.08);}
+  button:active{transform:scale(.97);}
+  button.ghost{
+    background:var(--card); color:var(--ink);
+    border:1.5px solid var(--card-line); box-shadow:none;
+  }
+  button.ghost:hover{background:var(--paper-2);}
+  button.gold{
+    background:linear-gradient(135deg,var(--gold),#a87a0b);
+    box-shadow:0 4px 12px rgba(212,160,23,.3);
+    color:#fff;
+  }
+  button.big{font-size:18px; padding:16px 28px; border-radius:12px;}
+  button:disabled{opacity:.4; cursor:not-allowed; filter:grayscale(.4);}
+
+  .corner-btns{
+    position:absolute; top:14px; right:14px;
+    display:flex; flex-direction:column; gap:8px;
+    z-index:10;
+  }
+  .corner-btn{
+    width:38px; height:38px; border-radius:50%;
+    padding:0; display:grid; place-items:center;
+    font-size:17px; line-height:1;
+    background:var(--card); color:var(--ink-soft);
+    border:1.5px solid var(--card-line);
+    box-shadow:0 2px 6px rgba(60,40,10,.08);
+  }
+  .corner-btn:hover{background:var(--paper-2); color:var(--accent);}
+  .corner-btn.muted{opacity:.55; background:var(--paper-2);}
+  .corner-btn.spin{animation:spin .4s ease;}
+  @keyframes spin{from{transform:rotate(0);} to{transform:rotate(360deg);}}
+
+  .current{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:6px 0 12px; gap:8px;
+  }
+  .ball{
+    width:140px;height:140px;border-radius:50%;
+    background:radial-gradient(circle at 32% 30%, #fff 0%, #fdf6e0 30%, var(--gold) 100%);
+    display:grid;place-items:center;
+    font-size:64px; font-weight:900; color:var(--accent-dark);
+    box-shadow:
+      0 12px 26px rgba(212,160,23,.35),
+      inset 0 -8px 18px rgba(140,90,0,.25),
+      inset 0 8px 18px rgba(255,255,255,.6);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+    border:4px solid #fff;
+  }
+  .ball.pop{transform:scale(1.12);}
+  .ball.empty{
+    background:repeating-linear-gradient(45deg, #f5f0e0, #f5f0e0 10px, #efe8d0 10px, #efe8d0 20px);
+    color:var(--ink-soft); font-size:22px; box-shadow:none;
+    border:3px dashed var(--line);
+  }
+  .chant-caption{
+    min-height:22px;
+    font-size:15px;
+    font-weight:700;
+    font-style:italic;
+    color:var(--accent-dark);
+    text-align:center;
+    padding:0 12px;
+  }
+
+  .history{
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+    margin-top:12px; min-height:32px;
+  }
+  .chip{
+    min-width:40px; padding:7px 10px; border-radius:8px;
+    background:var(--gold-soft);
+    border:1px solid var(--gold);
+    color:var(--accent-dark); font-weight:800; text-align:center;
+    font-size:14px;
+    animation:pop .35s ease;
+  }
+  @keyframes pop{from{transform:scale(.5); opacity:0;} to{transform:scale(1); opacity:1;}}
+  .empty-msg{color:var(--ink-soft); font-size:14px; font-style:italic; text-align:center;}
+
+  .grid{
+    display:grid; grid-template-columns:repeat(10,1fr); gap:6px;
+  }
+  .grid .n{
+    aspect-ratio:1; border-radius:8px; display:grid; place-items:center;
+    background:var(--paper-2); border:1px solid var(--card-line);
+    color:var(--ink-soft); font-weight:700; font-size:14px;
+    transition:all .25s ease;
+  }
+  .grid .n.out{
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    color:#fff; border-color:transparent;
+    box-shadow:0 4px 10px rgba(200,16,46,.3);
+    transform:scale(1.06);
+  }
+
+  .toggle-btn{
+    background:transparent; border:none; box-shadow:none;
+    color:var(--accent); font-size:14px; padding:4px 8px;
+    margin-left:auto; text-transform:none; letter-spacing:0;
+    font-weight:600; display:flex; align-items:center; gap:6px;
+    border-radius:6px;
+  }
+  .toggle-btn:hover{background:var(--paper-2);}
+
+  .cartrons{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:16px;
+  }
+  .cartro-item{
+    background:linear-gradient(180deg,#fffdf6,#fbf5e3);
+    border:2px solid var(--line);
+    border-radius:10px; padding:14px;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    box-shadow:0 4px 10px rgba(60,40,10,.08);
+  }
+  .cartro-item h3{
+    margin:0; font-size:15px; color:var(--accent);
+    font-weight:800; letter-spacing:.5px; text-transform:uppercase;
+  }
+  .qr-wrap{
+    background:#ffffff; padding:10px; border-radius:8px;
+    box-shadow:0 2px 6px rgba(60,40,10,.1);
+    display:grid; place-items:center;
+  }
+  .qr-wrap img{
+    display:block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .cartro-item .seed{
+    font-size:12px; color:var(--ink-soft); font-family:monospace;
+    background:var(--paper-2); padding:4px 10px; border-radius:6px;
+    letter-spacing:1px;
+  }
+
+  .cartro-board{
+    display:grid;
+    grid-template-columns:repeat(9, 1fr);
+    grid-template-rows:repeat(3, 1fr);
+    gap:4px;
+    background:var(--line);
+    border:3px solid var(--accent);
+    border-radius:14px;
+    padding:6px;
+    box-shadow:var(--shadow-strong);
+  }
+  .cartro-board .cell{
+    aspect-ratio:1;
+    border-radius:6px;
+    background:#fffdf6;
+    border:1px solid #e8dfc8;
+    display:grid; place-items:center;
+    font-size:clamp(16px, 4vw, 24px);
+    font-weight:800; color:var(--ink);
+    cursor:pointer; user-select:none;
+    transition:all .15s ease;
+    position:relative;
+  }
+  .cartro-board .cell.blank{
+    background:var(--paper-2);
+    border-style:dashed;
+    border-color:#ddd2b5;
+    cursor:default;
+    pointer-events:none;
+  }
+  .cartro-board .cell:active:not(.blank){transform:scale(.94);}
+  .cartro-board .cell.marked{
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    color:#fff; border-color:transparent;
+    box-shadow:0 3px 8px rgba(200,16,46,.35);
+  }
+  .cartro-board .cell.marked::after{
+    content:""; position:absolute;
+    inset:auto 4px 4px auto;
+    width:6px; height:6px; border-radius:50%;
+    background:var(--gold);
+  }
+  .cartro-board .cell.line-win{
+    box-shadow:0 0 0 2px var(--gold), 0 4px 12px rgba(212,160,23,.5);
+  }
+
+  .status-bar{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; padding:12px 16px; border-radius:10px;
+    background:#e8f5e9;
+    border:1px solid #a5d6a7;
+    color:var(--ok); font-weight:700; margin-bottom:16px;
+    font-size:14px;
+  }
+  .status-bar.line{background:#fff8e1; border-color:var(--gold); color:#8a6d00;}
+  .status-bar.quinto{
+    background:linear-gradient(135deg,#ffe4e6,#fecdd3);
+    border-color:var(--accent); color:var(--accent-dark);
+    animation:pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.4);}
+    50%{box-shadow:0 0 0 10px rgba(200,16,46,0);}
+  }
+
+  .toolbar{display:flex; gap:8px; justify-content:space-between; margin-top:16px;}
+
+  footer{
+    text-align:center; color:var(--ink-soft); font-size:12px;
+    padding:20px 0 6px; font-style:italic;
+  }
+
+  .hidden{display:none !important;}
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(120%);
+    background:var(--ink); color:#fff;
+    border-radius:10px;
+    padding:12px 22px; font-weight:700; font-size:14px;
+    box-shadow:var(--shadow-strong);
+    transition:transform .3s ease, opacity .3s ease, visibility .3s;
+    z-index:999;
+    opacity:0; visibility:hidden; pointer-events:none;
+  }
+  .toast.show{
+    transform:translateX(-50%) translateY(0);
+    opacity:1; visibility:visible;
+  }
+
+  .config-panel{
+    background:linear-gradient(180deg,#fffdf6,#fbf5e3);
+    border:2px solid var(--gold);
+    border-radius:12px;
+    padding:16px;
+    margin-top:12px;
+    animation:slideDown .25s ease;
+  }
+  @keyframes slideDown{from{opacity:0; transform:translateY(-8px);} to{opacity:1; transform:translateY(0);}}
+  .config-panel label{display:block; font-size:13px; margin-bottom:8px; color:var(--ink-soft); font-weight:600;}
+  .config-panel input[type=number]{
+    width:80px; padding:10px; border-radius:8px;
+    background:#fff; color:var(--ink);
+    border:1.5px solid var(--card-line); font:inherit; font-weight:700; text-align:center;
+  }
+  .config-panel input:focus{outline:2px solid var(--gold); border-color:var(--gold);}
+  .config-panel .hint{font-size:11px; color:var(--ink-soft); font-style:italic; margin-top:6px;}
+
+  .auto-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    background:linear-gradient(135deg,var(--gold),#a87a0b);
+    color:#fff; padding:4px 10px; border-radius:999px;
+    font-size:12px; font-weight:700; letter-spacing:.3px;
+    margin-left:8px;
+  }
+  .auto-badge .dot{
+    width:8px; height:8px; border-radius:50%; background:#fff;
+    animation:blink 1.2s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1;} 50%{opacity:.3;}}
+  .auto-badge.paused{background:#9e9e9e;}
+  .auto-badge.paused .dot{animation:none; opacity:.5;}
+
+  @media (max-width:520px){
+    .grid{grid-template-columns:repeat(6,1fr);}
+    .ball{width:118px;height:118px;font-size:54px;}
+    .cartro-board .cell{font-size:clamp(14px, 5vw, 20px);}
+    .corner-btns{top:10px; right:10px;}
+    .corner-btn{width:34px; height:34px; font-size:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Avís que només apareix si s'obre amb file:// -->
+  <div id="fileWarning" class="file-warning hidden">
+    <h3>⚠️ Has d'obrir aquesta pàgina des d'internet, no des del disc</h3>
+    <p>
+      Estàs obrint el fitxer directament des del teu ordinador
+      (<code>file:///C:/...</code>). Els QR generats aquí apunten a
+      <strong>rutes del teu disc</strong> que el mòbil no pot obrir mai.
+    </p>
+    <p><strong>Com solucionar-ho (30 segons):</strong></p>
+    <ol>
+      <li>Ves a <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a></li>
+      <li>Arrossega aquest fitxer HTML a la zona de drop</li>
+      <li>Netlify et donarà una URL pública (tipus <code>https://xxx.netlify.app/fitxer.html</code>)</li>
+      <li><strong>Obre aquesta URL</strong> al teu ordinador i genera els cartrons des d'allà</li>
+      <li>Ara els QR apuntaran a una URL d'internet que el mòbil sí pot obrir</li>
+    </ol>
+    <p style="font-size:12px; color:var(--ink-soft); font-style:italic;">
+      Nota: pots seguir provant el tauler i el cartró del mestre aquí, però els QR no funcionaran
+      fins que no obris la pàgina des d'un servidor web.
+    </p>
+  </div>
+
+  <!-- =====================  MODE TAULER  ===================== -->
+  <div id="modeTauler" class="hidden">
+    <header>
+      <div class="brand">
+        <div class="logo">Q</div>
+        <div>
+          <h1>El Quinto</h1>
+          <small>Mode tauler · mestre</small>
+        </div>
+      </div>
+      <div class="badge" id="counterBadge">0/90</div>
+    </header>
+
+    <div class="card">
+      <div class="corner-btns">
+        <button class="corner-btn" id="btnVoice" title="Activar/silenciar veu">🔊</button>
+        <button class="corner-btn" id="btnRepeat" title="Repetir últim número">🔁</button>
+        <button class="corner-btn" id="btnConfig" title="Configurar mode automàtic">⚙️</button>
+        <button class="corner-btn" id="btnReset" title="Reiniciar">↻</button>
+      </div>
+      
+      <div class="current">
+        <div class="ball empty" id="ball">—</div>
+        <div class="chant-caption" id="chantCaption"></div>
+      </div>
+      <div class="row" style="justify-content:center; margin-top:4px;">
+        <button class="big" id="btnDraw">🎲 Cantar número</button>
+        <button class="big hidden" id="btnAutoToggle">⏸</button>
+      </div>
+      <div id="autoStatus" style="text-align:center; margin-top:10px;"></div>
+
+      <div id="configPanel" class="config-panel hidden">
+        <label for="intervalInput">Interval automàtic (segons, mínim 5):</label>
+        <div class="row">
+          <input type="number" id="intervalInput" min="5" max="120" value="8">
+          <button id="btnAutoStart" class="gold">▶ Iniciar automàtic</button>
+          <button id="btnAutoStop" class="ghost hidden">■ Aturar</button>
+        </div>
+        <p class="hint">Els números es cantaran sols cada X segons.</p>
+      </div>
+
+      <div class="history" id="history">
+        <span class="empty-msg">Encara no ha sortit cap número.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        Tauler 1 – 90
+        <button class="toggle-btn" id="btnToggleBoard">
+          <span id="toggleIcon">▼</span> <span id="toggleText">Replegar</span>
+        </button>
+      </h2>
+      <div class="grid" id="board"></div>
+    </div>
+
+    <div class="card">
+      <h2>El teu cartró (Jugador 1 · Mestre)</h2>
+      <div id="masterStatus" class="status-bar">Toca els números que vagin sortint!</div>
+      <div class="cartro-board" id="masterGrid"></div>
+      <div class="toolbar">
+        <button class="ghost" id="btnMasterClear">Esborrar marques</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:12px;">
+        <h2 style="margin:0; border:none; padding:0;">Cartrons dels altres jugadors</h2>
+        <div class="spacer"></div>
+        <input id="numPlayers" type="number" min="1" max="29" value="3"
+               title="Nombre de jugadors addicionals (sense comptar el mestre)"
+               style="width:76px; padding:10px; border-radius:10px; background:var(--paper-2); color:var(--ink); border:1.5px solid var(--card-line); font:inherit; text-align:center; font-weight:700;">
+        <button class="gold" id="btnGenCartrons">Generar cartrons + QR</button>
+      </div>
+      <p class="empty-msg" style="margin:0 0 12px 0;">
+        Tu ets el <strong>Jugador 1 (Mestre)</strong>. Els altres escanegen el QR amb el mòbil.
+      </p>
+      <div class="cartrons" id="cartronsList"></div>
+    </div>
+
+    <footer>Fet amb ❤ per jugar al Quinto amb els amics · v6.5</footer>
+  </div>
+
+  <!-- =====================  MODE JUGADOR  ===================== -->
+  <div id="modeJugador" class="hidden">
+    <header>
+      <div class="brand">
+        <div class="logo">Q</div>
+        <div>
+          <h1>El Quinto</h1>
+          <small id="playerName">El teu cartró</small>
+        </div>
+      </div>
+      <div class="badge" id="markedBadge">0/15</div>
+    </header>
+
+    <div id="status" class="status-bar">Toca els números que vagin sortint!</div>
+
+    <div class="card">
+      <div class="cartro-board" id="playerGrid"></div>
+      <div class="toolbar">
+        <button class="ghost" id="btnClearMarks">Esborrar marques</button>
+        <button class="ghost" id="btnCopyLink">Copiar enllaç</button>
+      </div>
+    </div>
+
+    <footer>Bona sort! 🍀</footer>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   UTILITATS
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+const toastEl = $("toast");
+let toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove("show"), 2400);
+}
+
+/* Detecció de file:// */
+const IS_FILE = location.protocol === "file:";
+
+/* =========================================================
+   VEU I CANTS ESPECIALS (CATALÀ)
+   ========================================================= */
+const CANTS_ESPECIALS = {
+  1: "El més petit de tots",
+  4: "La cadireta",
+  7: "Un que té set",
+  8: "Un que és buit",
+  11: "Les cametes",
+  12: "Una dotzena",
+  13: "El de la mala sort",
+  15: "La nena bonica",
+  22: "Parelleta d'ànecs",
+  25: "Nadal",
+  69: "El més porc",
+  88: "Les mamelles"
+};
+
+let voiceEnabled = true;
+let voicesCache = [];
+
+function carregarVeus(){
+  if(!("speechSynthesis" in window)) return;
+  voicesCache = window.speechSynthesis.getVoices();
+}
+
+if("speechSynthesis" in window){
+  carregarVeus();
+  window.speechSynthesis.onvoiceschanged = carregarVeus;
+}
+
+function obtenirVeuCatalana(){
+  if(!voicesCache.length && "speechSynthesis" in window){
+    voicesCache = window.speechSynthesis.getVoices();
+  }
+  return (
+    voicesCache.find(v => v.lang && v.lang.toLowerCase().startsWith("ca")) ||
+    voicesCache.find(v => v.lang && v.lang.toLowerCase().startsWith("es")) ||
+    null
+  );
+}
+
+function parlarText(text){
+  if(!voiceEnabled || !("speechSynthesis" in window) || !text) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  const veu = obtenirVeuCatalana();
+  if(veu) utter.voice = veu;
+  utter.lang = (veu && veu.lang) || "ca-ES";
+  utter.rate = 1.02;
+  utter.pitch = 1.05;
+  window.speechSynthesis.speak(utter);
+}
+
+function cantarEnVeuAlta(num){
+  const cant = CANTS_ESPECIALS[num];
+  if(cant){
+    parlarText(cant);
+  } else {
+    parlarText(`${num}`);
+  }
+}
+
+function seededRandom(seed){
+  let s = seed % 2147483647;
+  if(s <= 0) s += 2147483646;
+  return function(){
+    s = (s * 16807) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+}
+
+const COL_RANGES = [
+  [1,9], [10,19], [20,29], [30,39], [40,49],
+  [50,59], [60,69], [70,79], [80,90]
+];
+
+function generarCartroAmbSeed(seed){
+  const rng = seededRandom(seed);
+  let colCounts;
+  let intents = 0;
+  do {
+    colCounts = new Array(9).fill(1);
+    let extra = 6;
+    while(extra > 0){
+      const c = Math.floor(rng()*9);
+      if(colCounts[c] < 2){ colCounts[c]++; extra--; }
+    }
+    intents++;
+  } while(!filesValides(colCounts) && intents < 200);
+
+  const numsPerColumna = colCounts.map((count, ci) => {
+    const [min, max] = COL_RANGES[ci];
+    const pool = [];
+    for(let n=min; n<=max; n++) pool.push(n);
+    for(let i=pool.length-1; i>0; i--){
+      const j = Math.floor(rng()*(i+1));
+      [pool[i],pool[j]] = [pool[j],pool[i]];
+    }
+    return pool.slice(0, count).sort((a,b)=>a-b);
+  });
+
+  const files = assignarFiles(colCounts, rng);
+
+  const matriu = [[],[],[]];
+  for(let c=0; c<9; c++){
+    const numsCol = numsPerColumna[c];
+    const filesAmbNumero = files[c];
+    let idx = 0;
+    for(let f=0; f<3; f++){
+      if(filesAmbNumero.includes(f)) matriu[f][c] = numsCol[idx++];
+      else matriu[f][c] = null;
+    }
+  }
+  return matriu;
+}
+
+function filesValides(colCounts){
+  return colCounts.reduce((a,b)=>a+b,0) === 15 &&
+         colCounts.every(c => c>=1 && c<=2);
+}
+
+function assignarFiles(colCounts, rng){
+  const files = Array.from({length:9}, ()=>[]);
+  const slotsPerFila = [5,5,5];
+  const cols2 = [], cols1 = [];
+  for(let c=0; c<9; c++){
+    if(colCounts[c] === 2) cols2.push(c);
+    else cols1.push(c);
+  }
+  cols2.sort(()=>rng()-0.5);
+  cols1.sort(()=>rng()-0.5);
+
+  for(const c of cols2){
+    const ordre = [0,1,2].sort((a,b)=> slotsPerFila[b]-slotsPerFila[a]);
+    files[c] = [ordre[0], ordre[1]];
+    slotsPerFila[ordre[0]]--;
+    slotsPerFila[ordre[1]]--;
+  }
+  for(const c of cols1){
+    const ordre = [0,1,2].sort((a,b)=> slotsPerFila[b]-slotsPerFila[a]);
+    files[c] = [ordre[0]];
+    slotsPerFila[ordre[0]]--;
+  }
+  return files;
+}
+
+/* =========================================================
+   DETECCIÓ DE MODE
+   ========================================================= */
+const params = new URLSearchParams(location.search);
+const seedParam = params.get("s");
+
+if(IS_FILE){
+  $("fileWarning").classList.remove("hidden");
+}
+
+if(seedParam){
+  iniciarModeJugador(parseInt(seedParam, 10));
+} else {
+  iniciarModeTauler();
+}
+
+/* =========================================================
+   MODE TAULER
+   ========================================================= */
+function iniciarModeTauler(){
+  $("modeTauler").classList.remove("hidden");
+
+  const boardEl = $("board");
+  const historyEl = $("history");
+  const ballEl = $("ball");
+  const chantCaptionEl = $("chantCaption");
+  const counterBadge = $("counterBadge");
+
+  let sortejats = [];
+  let disponibles = Array.from({length:90}, (_,i)=>i+1);
+
+  let autoTimer = null;
+  let autoPaused = false;
+  let autoInterval = 8;
+
+  for(let n=1;n<=90;n++){
+    const cell = document.createElement("div");
+    cell.className = "n";
+    cell.textContent = n;
+    cell.dataset.num = n;
+    boardEl.appendChild(cell);
+  }
+
+  function actualitzar(){
+    counterBadge.textContent = `${sortejats.length}/90`;
+    boardEl.querySelectorAll(".n").forEach(c=>{
+      c.classList.toggle("out", sortejats.includes(+c.dataset.num));
+    });
+    historyEl.innerHTML = "";
+    if(sortejats.length === 0){
+      historyEl.innerHTML = '<span class="empty-msg">Encara no ha sortit cap número.</span>';
+    } else {
+      const ultimsCinc = sortejats.slice(-5);
+      ultimsCinc.forEach(n=>{
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.textContent = n;
+        historyEl.appendChild(chip);
+      });
+    }
+    if(sortejats.length){
+      const ultim = sortejats[sortejats.length-1];
+      ballEl.textContent = ultim;
+      ballEl.classList.remove("empty");
+      ballEl.classList.remove("pop");
+      void ballEl.offsetWidth;
+      ballEl.classList.add("pop");
+      chantCaptionEl.textContent = CANTS_ESPECIALS[ultim] ? `«${CANTS_ESPECIALS[ultim]}»` : "";
+    } else {
+      ballEl.textContent = "—";
+      ballEl.classList.add("empty");
+      chantCaptionEl.textContent = "";
+    }
+    $("btnDraw").disabled = disponibles.length === 0;
+    $("btnRepeat").disabled = sortejats.length === 0;
+  }
+
+  function cantarNumero(){
+    if(!disponibles.length) return false;
+    const idx = Math.floor(Math.random()*disponibles.length);
+    const n = disponibles.splice(idx,1)[0];
+    sortejats.push(n);
+    actualitzar();
+    cantarEnVeuAlta(n);
+    return true;
+  }
+
+  $("btnDraw").addEventListener("click", ()=>{
+    cantarNumero();
+  });
+
+  $("btnRepeat").addEventListener("click", ()=>{
+    if(!sortejats.length) return;
+    const ultim = sortejats[sortejats.length - 1];
+    const prevVoice = voiceEnabled;
+    voiceEnabled = true;
+    cantarEnVeuAlta(ultim);
+    voiceEnabled = prevVoice;
+    toast("🔁 Repetint l'últim cant");
+  });
+
+  $("btnVoice").addEventListener("click", ()=>{
+    voiceEnabled = !voiceEnabled;
+    $("btnVoice").textContent = voiceEnabled ? "🔊" : "🔇";
+    $("btnVoice").classList.toggle("muted", !voiceEnabled);
+    if(!voiceEnabled && "speechSynthesis" in window){
+      window.speechSynthesis.cancel();
+    }
+    toast(voiceEnabled ? "🔊 Veu activada" : "🔇 Veu silenciada");
+  });
+
+  $("btnReset").addEventListener("click", ()=>{
+    if(!confirm("Segur que vols reiniciar el sorteig?")) return;
+    if("speechSynthesis" in window) window.speechSynthesis.cancel();
+    aturarAuto();
+    sortejats = [];
+    disponibles = Array.from({length:90}, (_,i)=>i+1);
+    actualitzar();
+    $("btnReset").classList.remove("spin");
+    void $("btnReset").offsetWidth;
+    $("btnReset").classList.add("spin");
+  });
+
+  const configPanel = $("configPanel");
+  const autoStatus = $("autoStatus");
+  const btnAutoToggle = $("btnAutoToggle");
+
+  $("btnConfig").addEventListener("click", ()=>{
+    configPanel.classList.toggle("hidden");
+  });
+
+  function actualitzarAutoStatus(){
+    if(autoTimer && !autoPaused){
+      autoStatus.innerHTML = `<span class="auto-badge"><span class="dot"></span> Automàtic cada ${autoInterval}s</span>`;
+      btnAutoToggle.classList.remove("hidden");
+      btnAutoToggle.textContent = "⏸";
+      $("btnAutoStart").classList.add("hidden");
+      $("btnAutoStop").classList.remove("hidden");
+    } else if(autoTimer && autoPaused){
+      autoStatus.innerHTML = `<span class="auto-badge paused"><span class="dot"></span> Pausat</span>`;
+      btnAutoToggle.classList.remove("hidden");
+      btnAutoToggle.textContent = "▶";
+      $("btnAutoStart").classList.add("hidden");
+      $("btnAutoStop").classList.remove("hidden");
+    } else {
+      autoStatus.innerHTML = "";
+      btnAutoToggle.classList.add("hidden");
+      $("btnAutoStart").classList.remove("hidden");
+      $("btnAutoStop").classList.add("hidden");
+    }
+  }
+
+  function iniciarAuto(){
+    const val = parseInt($("intervalInput").value) || 8;
+    autoInterval = Math.max(5, Math.min(120, val));
+    $("intervalInput").value = autoInterval;
+    if(autoTimer) clearInterval(autoTimer);
+    autoPaused = false;
+    autoTimer = setInterval(()=>{
+      if(autoPaused) return;
+      if(!cantarNumero()) aturarAuto();
+    }, autoInterval * 1000);
+    actualitzarAutoStatus();
+    configPanel.classList.add("hidden");
+    toast(`▶ Automàtic: cada ${autoInterval}s`);
+  }
+
+  function aturarAuto(){
+    if(autoTimer){ clearInterval(autoTimer); autoTimer = null; }
+    autoPaused = false;
+    actualitzarAutoStatus();
+  }
+
+  $("btnAutoStart").addEventListener("click", iniciarAuto);
+  $("btnAutoStop").addEventListener("click", ()=>{ aturarAuto(); toast("■ Automàtic aturat"); });
+  btnAutoToggle.addEventListener("click", ()=>{
+    if(!autoTimer) return;
+    autoPaused = !autoPaused;
+    actualitzarAutoStatus();
+  });
+
+  let boardCollapsed = false;
+  $("btnToggleBoard").addEventListener("click", ()=>{
+    boardCollapsed = !boardCollapsed;
+    boardEl.classList.toggle("hidden", boardCollapsed);
+    $("toggleIcon").textContent = boardCollapsed ? "▶" : "▼";
+    $("toggleText").textContent = boardCollapsed ? "Desplegar" : "Replegar";
+  });
+
+  /* ----- Generació de cartrons + QR ----- */
+  $("btnGenCartrons").addEventListener("click", ()=>{
+    if(IS_FILE){
+      toast("⚠️ Estàs a file:// — els QR no funcionaran. Publica el fitxer primer!");
+      return;
+    }
+
+    const n = Math.max(1, Math.min(29, parseInt($("numPlayers").value)||3));
+    const listEl = $("cartronsList");
+    listEl.innerHTML = "";
+
+    const baseUrl = location.origin + location.pathname;
+
+    for(let i=0;i<n;i++){
+      const seed = Math.floor(Math.random() * 999999) + 1;
+      const url = `${baseUrl}?s=${seed}`;
+
+      const item = document.createElement("div");
+      item.className = "cartro-item";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = `Jugador ${i+2}`;
+      item.appendChild(h3);
+
+      const qrWrap = document.createElement("div");
+      qrWrap.className = "qr-wrap";
+
+      try {
+        const qr = qrcode(0, "M");
+        qr.addData(url);
+        qr.make();
+        const imgTag = qr.createImgTag(8, 4);
+        const temp = document.createElement("div");
+        temp.innerHTML = imgTag;
+        const img = temp.querySelector("img");
+        if(img){
+          img.style.display = "block";
+          img.style.width = "200px";
+          img.style.height = "200px";
+          qrWrap.appendChild(img);
+        } else {
+          throw new Error("No s'ha pogut crear la imatge del QR");
+        }
+      } catch(err){
+        console.error("Error QR:", err);
+        qrWrap.innerHTML =
+          '<p style="color:var(--accent); font-size:11px; text-align:center; padding:20px;">Error generant QR</p>';
+      }
+
+      item.appendChild(qrWrap);
+
+      const seedTag = document.createElement("div");
+      seedTag.className = "seed";
+      seedTag.textContent = `Llavor: ${seed}`;
+      item.appendChild(seedTag);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.textContent = "Obrir cartró aquí";
+      link.style.cssText = "font-size:12px; color:var(--accent); text-decoration:none; font-weight:600; text-align:center;";
+      item.appendChild(link);
+
+      listEl.appendChild(item);
+    }
+    toast(`✅ ${n} cartrons generats`);
+  });
+
+  /* ----- Cartró del mestre (marcatge manual) ----- */
+  iniciarCartroMestre();
+
+  function iniciarCartroMestre(){
+    const seed = Math.floor(Math.random() * 999999) + 1;
+    const matriu = generarCartroAmbSeed(seed);
+    const gridEl = $("masterGrid");
+    const statusEl = $("masterStatus");
+    const marcats = new Set();
+    const cellRefs = [];
+
+    gridEl.innerHTML = "";
+    for(let f=0; f<3; f++){
+      for(let c=0; c<9; c++){
+        const val = matriu[f][c];
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        if(val === null){
+          cell.classList.add("blank");
+        } else {
+          cell.textContent = val;
+          cell.dataset.num = val;
+          cell.dataset.fila = f;
+          cell.addEventListener("click", ()=>{
+            if(marcats.has(val)){
+              marcats.delete(val);
+              cell.classList.remove("marked");
+            } else {
+              marcats.add(val);
+              cell.classList.add("marked");
+            }
+            actualitzarMestre();
+          });
+          cellRefs.push({el: cell, num: val, fila: f});
+        }
+        gridEl.appendChild(cell);
+      }
+    }
+
+    function comprovarLinies(){
+      const linies = [];
+      for(let f=0; f<3; f++){
+        const numsFila = cellRefs.filter(r => r.fila === f).map(r => r.num);
+        if(numsFila.length === 5 && numsFila.every(n => marcats.has(n))) linies.push(f);
+      }
+      return linies;
+    }
+
+    function actualitzarMestre(){
+      const total = marcats.size;
+      const linies = comprovarLinies();
+      cellRefs.forEach(r=>{
+        r.el.classList.toggle("line-win", linies.includes(r.fila));
+      });
+      if(total === 15){
+        statusEl.className = "status-bar quinto";
+        statusEl.textContent = "🎉 QUINTO! Has cantat el cartró sencer!";
+      } else if(linies.length === 3){
+        statusEl.className = "status-bar quinto";
+        statusEl.textContent = "🎉 QUINTO! Les 3 línies completades!";
+      } else if(linies.length > 0){
+        statusEl.className = "status-bar line";
+        statusEl.textContent = linies.length === 1 ? "✨ Línia! (5 en ratlla)" : `✨ ${linies.length} línies!`;
+      } else {
+        statusEl.className = "status-bar";
+        statusEl.textContent = `Toca els números que vagin sortint · ${total}/15`;
+      }
+    }
+
+    $("btnMasterClear").addEventListener("click", ()=>{
+      marcats.clear();
+      cellRefs.forEach(r=>{
+        r.el.classList.remove("marked");
+        r.el.classList.remove("line-win");
+      });
+      actualitzarMestre();
+    });
+
+    actualitzarMestre();
+  }
+
+  actualitzar();
+}
+
+/* =========================================================
+   MODE JUGADOR
+   ========================================================= */
+function iniciarModeJugador(seed){
+  $("modeJugador").classList.remove("hidden");
+
+  if(!seed || isNaN(seed)){
+    document.body.innerHTML =
+      '<p style="color:#c8102e; text-align:center; padding:40px; font-family:Georgia,serif;">Llavor invàlida 😕</p>';
+    return;
+  }
+
+  const matriu = generarCartroAmbSeed(seed);
+
+  $("playerName").textContent = `El teu cartró (llavor ${seed})`;
+
+  const gridEl = $("playerGrid");
+  const markedBadge = $("markedBadge");
+  const statusEl = $("status");
+
+  const marcats = new Set();
+  const cellRefs = [];
+
+  for(let f=0; f<3; f++){
+    for(let c=0; c<9; c++){
+      const val = matriu[f][c];
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      if(val === null || val === undefined){
+        cell.classList.add("blank");
+      } else {
+        cell.textContent = val;
+        cell.dataset.num = val;
+        cell.dataset.fila = f;
+        cell.addEventListener("click", ()=>{
+          if(marcats.has(val)){
+            marcats.delete(val);
+            cell.classList.remove("marked");
+          } else {
+            marcats.add(val);
+            cell.classList.add("marked");
+          }
+          actualitzar();
+        });
+        cellRefs.push({el: cell, num: val, fila: f});
+      }
+      gridEl.appendChild(cell);
+    }
+  }
+
+  function comprovarLinies(){
+    const linies = [];
+    for(let f=0; f<3; f++){
+      const numsFila = cellRefs.filter(r => r.fila === f).map(r => r.num);
+      if(numsFila.length === 5 && numsFila.every(n => marcats.has(n))) linies.push(f);
+    }
+    return linies;
+  }
+
+  function actualitzar(){
+    markedBadge.textContent = `${marcats.size}/15`;
+    const total = marcats.size;
+    const linies = comprovarLinies();
+    cellRefs.forEach(r=>{
+      r.el.classList.toggle("line-win", linies.includes(r.fila));
+    });
+    if(total === 15){
+      statusEl.className = "status-bar quinto";
+      statusEl.textContent = "🎉 QUINTO! Has cantat el cartró sencer!";
+    } else if(linies.length === 3){
+      statusEl.className = "status-bar quinto";
+      statusEl.textContent = "🎉 QUINTO! Les 3 línies completades!";
+    } else if(linies.length > 0){
+      statusEl.className = "status-bar line";
+      statusEl.textContent = linies.length === 1 ? "✨ Línia! (5 en ratlla)" : `✨ ${linies.length} línies!`;
+    } else {
+      statusEl.className = "status-bar";
+      statusEl.textContent = `Toca els números que vagin sortint · ${total}/15`;
+    }
+  }
+
+  $("btnClearMarks").addEventListener("click", ()=>{
+    marcats.clear();
+    cellRefs.forEach(r=>{
+      r.el.classList.remove("marked");
+      r.el.classList.remove("line-win");
+    });
+    actualitzar();
+  });
+
+  $("btnCopyLink").addEventListener("click", async ()=>{
+    try {
+      await navigator.clipboard.writeText(location.href);
+      toast("Enllaç copiat!");
+    } catch { toast("No s'ha pogut copiar"); }
+  });
+
+  actualitzar();
+}
+</script>
+</body>
+</html>
