@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Quinto Català</title>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<!-- 1. Carreguem la llibreria de Ko-fi al head -->
+<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
 <style>
   :root{
     --paper:#f7f2e7;
@@ -412,28 +414,22 @@
   }
   .credits-inline a:hover{text-decoration:underline;}
 
-  /* Botó de Ko-fi estàtic (sense iframes ni scripts externs) */
-  .kofi-btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    background:#0fd4b3;
-    color:#fff !important;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-weight:700;
-    font-size:13px;
-    padding:8px 14px;
-    border-radius:6px;
-    text-decoration:none;
-    gap:8px;
-    transition:filter .15s ease, transform .08s ease;
-    line-height:1;
-    box-shadow:0 2px 6px rgba(15,212,179,.35);
-    height:36px;
+  /* Contenidor per al widget de Ko-fi */
+  .kofi-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 36px;
+    margin-top: 4px;
   }
-  .kofi-btn:hover{filter:brightness(1.08); text-decoration:none;}
-  .kofi-btn:active{transform:scale(.97);}
-  .kofi-btn svg{display:block; height:16px; width:16px;}
+  /* Assegurem que l'iframe generat per Ko-fi quedi centrat i no es mogui */
+  .kofi-container iframe {
+    position: static !important;
+    margin: 0 auto !important;
+    display: block !important;
+    border: none !important;
+    max-width: 100%;
+  }
 
   footer{
     text-align:center; color:var(--ink-soft); font-size:12px;
@@ -588,17 +584,16 @@
       </p>
       <div class="cartrons" id="cartronsList"></div>
     </div>
-
-    <!-- Crèdits sense requadre + botó Ko-fi estàtic -->
     <div class="credits-inline">
       <p>Creat per <strong>regorllm</strong> · <a href="https://github.com/regorllm/quinto" target="_blank" rel="noopener noreferrer">github.com/regorllm/quinto</a></p>
-      <a class="kofi-btn" href="https://ko-fi.com/Y1F32C81VA" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/></svg>
-        Buy me a coffee
-      </a>
+      <div id="kofiTauler" class="kofi-container"></div>
+      <script type="text/javascript">
+        kofiwidget2.init('Buy me a coffee', '#0fd4b3', 'Y1F32C81VA');
+        kofiwidget2.draw();
+      </script>
     </div>
 
-    <footer>Fet amb ❤ per jugar al Quinto amb els amics · v7.0</footer>
+    <footer>Fet amb ❤ per jugar al Quinto amb els amics · v7.1</footer>
   </div>
 
   <!-- =====================  MODE JUGADOR  ===================== -->
@@ -626,10 +621,12 @@
 
     <div class="credits-inline">
       <p>Creat per <strong>regorllm</strong> · <a href="https://github.com/regorllm/quinto" target="_blank" rel="noopener noreferrer">github.com/regorllm/quinto</a></p>
-      <a class="kofi-btn" href="https://ko-fi.com/Y1F32C81VA" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/></svg>
-        Buy me a coffee
-      </a>
+      <div id="kofiJugador" class="kofi-container"></div>
+      <script type="text/javascript">
+        // Com que l'objecte kofiwidget2 ja està inicialitzat, tornem a dibuixar el botó aquí
+        kofiwidget2.init('Buy me a coffee', '#0fd4b3', 'Y1F32C81VA');
+        kofiwidget2.draw();
+      </script>
     </div>
 
     <footer>Bona sort! 🍀</footer>
@@ -677,7 +674,6 @@ const CANTS_ESPECIALS = {
   13: "El de la mala sort",
   15: "La nena bonica",
   22: "Parelleta d'ànecs",
-  25: "Nadal",
   69: "el més guarro",
   88: "Les mamelles"
 };
