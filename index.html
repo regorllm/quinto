@@ -35,21 +35,22 @@
     display:flex; justify-content:center;
     min-height:100vh;
   }
+  body.fs-mode{ padding-top:48px; }
   .wrap{width:100%; max-width:920px;}
 
   header{
     display:flex; align-items:center; justify-content:space-between;
-    gap:12px; margin-bottom:18px;
+    gap:12px; margin-bottom:12px;
   }
   .brand{display:flex; align-items:center; gap:12px;}
   .brand .logo{
-    width:46px;height:46px;border-radius:12px;
+    width:42px;height:42px;border-radius:12px;
     background:linear-gradient(135deg,var(--accent),var(--accent-dark));
     display:grid;place-items:center;
-    font-weight:900;color:#fff;font-size:24px;
+    font-weight:900;color:#fff;font-size:22px;
     box-shadow:0 6px 16px rgba(200,16,46,.3);
   }
-  .brand h1{margin:0; font-size:22px; letter-spacing:.5px;}
+  .brand h1{margin:0; font-size:20px; letter-spacing:.5px;}
   .brand small{color:var(--ink-soft); font-size:12px; font-style:italic;}
   .badge{
     background:var(--card); border:1px solid var(--card-line);
@@ -61,23 +62,23 @@
     background:var(--card);
     border:1px solid var(--card-line);
     border-radius:14px;
-    padding:20px;
+    padding:16px 18px;
     box-shadow:var(--shadow);
-    margin-bottom:16px;
+    margin-bottom:14px;
     position:relative;
   }
   .card h2{
-    margin:0 0 14px 0; font-size:16px; letter-spacing:.4px;
+    margin:0 0 12px 0; font-size:15px; letter-spacing:.4px;
     color:var(--accent); text-transform:uppercase; font-weight:700;
     border-bottom:2px solid var(--gold-soft); padding-bottom:8px;
     display:flex; align-items:center; gap:10px;
   }
-  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:center;}
   .spacer{flex:1;}
 
   button{
     font:inherit; cursor:pointer; border:none; border-radius:10px;
-    padding:12px 18px; font-weight:700; letter-spacing:.3px;
+    padding:11px 16px; font-weight:700; letter-spacing:.3px;
     transition:transform .08s ease, filter .15s ease, background .2s;
     color:#fff;
     background:linear-gradient(135deg,var(--accent),var(--accent-dark));
@@ -96,18 +97,19 @@
     box-shadow:0 4px 12px rgba(212,160,23,.3);
     color:#fff;
   }
-  button.big{font-size:18px; padding:16px 28px; border-radius:12px;}
+  button.big{font-size:17px; padding:13px 22px; border-radius:12px;}
   button:disabled{opacity:.4; cursor:not-allowed; filter:grayscale(.4);}
 
+  /* Botons de la cantonada */
   .corner-btns{
-    position:absolute; top:14px; right:14px;
-    display:flex; flex-direction:column; gap:8px;
+    position:absolute; top:12px; right:12px;
+    display:flex; flex-direction:column; gap:7px;
     z-index:10;
   }
   .corner-btn{
-    width:38px; height:38px; border-radius:50%;
+    width:36px; height:36px; border-radius:50%;
     padding:0; display:grid; place-items:center;
-    font-size:17px; line-height:1;
+    font-size:16px; line-height:1;
     background:var(--card); color:var(--ink-soft);
     border:1.5px solid var(--card-line);
     box-shadow:0 2px 6px rgba(60,40,10,.08);
@@ -117,95 +119,197 @@
   .corner-btn.spin{animation:spin .4s ease;}
   @keyframes spin{from{transform:rotate(0);} to{transform:rotate(360deg);}}
 
+  /* ---- Zona de sorteig ---- */
+  .draw-col{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    padding-right:44px;
+  }
+  @media (max-width:640px){
+    .draw-col{padding-right:0; padding-top:4px;}
+  }
+
   .current{
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    padding:6px 0 12px; gap:8px;
+    padding:0; gap:6px;
+    width:100%;
   }
   .ball{
-    width:140px;height:140px;border-radius:50%;
+    width:112px;height:112px;border-radius:50%;
     background:radial-gradient(circle at 32% 30%, #fff 0%, #fdf6e0 30%, var(--gold) 100%);
     display:grid;place-items:center;
-    font-size:64px; font-weight:900; color:var(--accent-dark);
+    font-size:50px; font-weight:900; color:var(--accent-dark);
     box-shadow:
-      0 12px 26px rgba(212,160,23,.35),
-      inset 0 -8px 18px rgba(140,90,0,.25),
-      inset 0 8px 18px rgba(255,255,255,.6);
+      0 10px 20px rgba(212,160,23,.35),
+      inset 0 -6px 14px rgba(140,90,0,.25),
+      inset 0 6px 14px rgba(255,255,255,.6);
     transition:transform .25s cubic-bezier(.34,1.56,.64,1);
-    border:4px solid #fff;
+    border:3px solid #fff;
   }
-  .ball.pop{transform:scale(1.12);}
+  .ball.pop{transform:scale(1.1);}
   .ball.empty{
     background:repeating-linear-gradient(45deg, #f5f0e0, #f5f0e0 10px, #efe8d0 10px, #efe8d0 20px);
-    color:var(--ink-soft); font-size:22px; box-shadow:none;
+    color:var(--ink-soft); font-size:20px; box-shadow:none;
     border:3px dashed var(--line);
   }
   .chant-caption{
-    min-height:22px;
-    font-size:15px;
+    min-height:18px;
+    font-size:13px;
     font-weight:700;
     font-style:italic;
     color:var(--accent-dark);
     text-align:center;
-    padding:0 12px;
+    padding:0 8px;
   }
 
+  /* Historial centrat */
   .history{
-    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
-    margin-top:12px; min-height:32px;
+    display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
+    margin-top:8px; min-height:28px;
+    width:100%;
   }
   .chip{
-    min-width:40px; padding:7px 10px; border-radius:8px;
+    min-width:34px; padding:5px 8px; border-radius:7px;
     background:var(--gold-soft);
     border:1px solid var(--gold);
     color:var(--accent-dark); font-weight:800; text-align:center;
-    font-size:14px;
+    font-size:13px;
     animation:pop .35s ease;
   }
   @keyframes pop{from{transform:scale(.5); opacity:0;} to{transform:scale(1); opacity:1;}}
-  .empty-msg{color:var(--ink-soft); font-size:14px; font-style:italic; text-align:center;}
+  .empty-msg{color:var(--ink-soft); font-size:13px; font-style:italic; text-align:center;}
+
+  /* ---- Controls automàtic ---- */
+  .auto-controls{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .auto-controls .auto-field{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    background:var(--paper-2);
+    border:1.5px solid var(--card-line);
+    border-radius:9px;
+    padding:5px 8px;
+    font-size:12px;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+  .auto-controls .auto-field input[type=number]{
+    width:50px;
+    padding:5px;
+    border-radius:6px;
+    background:#fff;
+    color:var(--ink);
+    border:1.5px solid var(--card-line);
+    font:inherit;
+    font-weight:700;
+    text-align:center;
+  }
+  .auto-controls .auto-field input:focus{
+    outline:2px solid var(--gold); border-color:var(--gold);
+  }
+  .auto-controls button{
+    padding:9px 13px;
+    font-size:13px;
+  }
+
+  .auto-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    background:linear-gradient(135deg,var(--gold),#a87a0b);
+    color:#fff; padding:4px 10px; border-radius:999px;
+    font-size:11px; font-weight:700; letter-spacing:.3px;
+    margin-left:8px;
+  }
+  .auto-badge .dot{
+    width:8px; height:8px; border-radius:50%; background:#fff;
+    animation:blink 1.2s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1;} 50%{opacity:.3;}}
+  .auto-badge.paused{background:#9e9e9e;}
+  .auto-badge.paused .dot{animation:none; opacity:.5;}
+
+  /* ---- Modal del tauler ---- */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(30,20,10,.55);
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+    z-index:1000;
+    animation:fadeIn .2s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+  .modal{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:14px;
+    padding:18px 18px 14px;
+    box-shadow:var(--shadow-strong);
+    width:100%;
+    max-width:640px;
+    max-height:90vh;
+    overflow:auto;
+    animation:slideDown .25s ease;
+  }
+  @keyframes slideDown{from{opacity:0; transform:translateY(-10px);} to{opacity:1; transform:translateY(0);}}
+  .modal-head{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; margin-bottom:10px;
+    border-bottom:2px solid var(--gold-soft);
+    padding-bottom:8px;
+  }
+  .modal-head h3{
+    margin:0; font-size:15px; color:var(--accent);
+    text-transform:uppercase; letter-spacing:.4px;
+  }
+  .modal-close{
+    width:34px; height:34px; border-radius:50%;
+    padding:0; display:grid; place-items:center;
+    background:var(--card); color:var(--ink-soft);
+    border:1.5px solid var(--card-line);
+    box-shadow:none; font-size:18px; line-height:1;
+  }
+  .modal-close:hover{background:var(--paper-2); color:var(--accent);}
 
   .grid{
-    display:grid; grid-template-columns:repeat(10,1fr); gap:6px;
+    display:grid; grid-template-columns:repeat(10,1fr); gap:5px;
   }
   .grid .n{
-    aspect-ratio:1; border-radius:8px; display:grid; place-items:center;
+    aspect-ratio:1; border-radius:7px; display:grid; place-items:center;
     background:var(--paper-2); border:1px solid var(--card-line);
-    color:var(--ink-soft); font-weight:700; font-size:14px;
+    color:var(--ink-soft); font-weight:700; font-size:13px;
     transition:all .25s ease;
   }
   .grid .n.out{
     background:linear-gradient(135deg,var(--accent),var(--accent-dark));
     color:#fff; border-color:transparent;
-    box-shadow:0 4px 10px rgba(200,16,46,.3);
-    transform:scale(1.06);
+    box-shadow:0 3px 8px rgba(200,16,46,.3);
+    transform:scale(1.05);
   }
-
-  .toggle-btn{
-    background:transparent; border:none; box-shadow:none;
-    color:var(--accent); font-size:14px; padding:4px 8px;
-    margin-left:auto; text-transform:none; letter-spacing:0;
-    font-weight:600; display:flex; align-items:center; gap:6px;
-    border-radius:6px;
-  }
-  .toggle-btn:hover{background:var(--paper-2);}
 
   .cartrons{
-    display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
-    gap:16px;
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:14px;
   }
   .cartro-item{
     background:linear-gradient(180deg,#fffdf6,#fbf5e3);
     border:2px solid var(--line);
-    border-radius:10px; padding:14px;
-    display:flex; flex-direction:column; align-items:center; gap:10px;
+    border-radius:10px; padding:12px;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
     box-shadow:0 4px 10px rgba(60,40,10,.08);
   }
   .cartro-item h3{
-    margin:0; font-size:15px; color:var(--accent);
+    margin:0; font-size:14px; color:var(--accent);
     font-weight:800; letter-spacing:.5px; text-transform:uppercase;
   }
   .qr-wrap{
-    background:#ffffff; padding:10px; border-radius:8px;
+    background:#ffffff; padding:8px; border-radius:8px;
     box-shadow:0 2px 6px rgba(60,40,10,.1);
     display:grid; place-items:center;
   }
@@ -215,8 +319,8 @@
     image-rendering: crisp-edges;
   }
   .cartro-item .seed{
-    font-size:12px; color:var(--ink-soft); font-family:monospace;
-    background:var(--paper-2); padding:4px 10px; border-radius:6px;
+    font-size:11px; color:var(--ink-soft); font-family:monospace;
+    background:var(--paper-2); padding:3px 8px; border-radius:6px;
     letter-spacing:1px;
   }
 
@@ -268,11 +372,11 @@
 
   .status-bar{
     display:flex; align-items:center; justify-content:space-between;
-    gap:10px; padding:12px 16px; border-radius:10px;
+    gap:10px; padding:10px 14px; border-radius:10px;
     background:#e8f5e9;
     border:1px solid #a5d6a7;
-    color:var(--ok); font-weight:700; margin-bottom:16px;
-    font-size:14px;
+    color:var(--ok); font-weight:700; margin-bottom:12px;
+    font-size:13px;
   }
   .status-bar.line{background:#fff8e1; border-color:var(--gold); color:#8a6d00;}
   .status-bar.quinto{
@@ -285,11 +389,55 @@
     50%{box-shadow:0 0 0 10px rgba(200,16,46,0);}
   }
 
-  .toolbar{display:flex; gap:8px; justify-content:space-between; margin-top:16px;}
+  .toolbar{display:flex; gap:8px; justify-content:space-between; margin-top:14px;}
+
+  /* ---- Crèdits sense requadre, Ko-fi a baix ---- */
+  .credits-inline{
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-soft);
+    padding:6px 0 4px;
+    margin-top:4px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  .credits-inline p{margin:0;}
+  .credits-inline a{
+    color:var(--accent);
+    font-weight:700;
+    text-decoration:none;
+    word-break:break-word;
+  }
+  .credits-inline a:hover{text-decoration:underline;}
+
+  /* Botó de Ko-fi estàtic (sense iframes ni scripts externs) */
+  .kofi-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:#0fd4b3;
+    color:#fff !important;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-weight:700;
+    font-size:13px;
+    padding:8px 14px;
+    border-radius:6px;
+    text-decoration:none;
+    gap:8px;
+    transition:filter .15s ease, transform .08s ease;
+    line-height:1;
+    box-shadow:0 2px 6px rgba(15,212,179,.35);
+    height:36px;
+  }
+  .kofi-btn:hover{filter:brightness(1.08); text-decoration:none;}
+  .kofi-btn:active{transform:scale(.97);}
+  .kofi-btn svg{display:block; height:16px; width:16px;}
 
   footer{
     text-align:center; color:var(--ink-soft); font-size:12px;
-    padding:20px 0 6px; font-style:italic;
+    padding:8px 0 6px; font-style:italic;
   }
 
   .hidden{display:none !important;}
@@ -301,7 +449,7 @@
     padding:12px 22px; font-weight:700; font-size:14px;
     box-shadow:var(--shadow-strong);
     transition:transform .3s ease, opacity .3s ease, visibility .3s;
-    z-index:999;
+    z-index:1200;
     opacity:0; visibility:hidden; pointer-events:none;
   }
   .toast.show{
@@ -309,45 +457,44 @@
     opacity:1; visibility:visible;
   }
 
-  .config-panel{
+  /* ---- Panell d'instruccions ---- */
+  .info-panel{
     background:linear-gradient(180deg,#fffdf6,#fbf5e3);
     border:2px solid var(--gold);
     border-radius:12px;
-    padding:16px;
-    margin-top:12px;
+    padding:14px 16px;
+    margin-top:10px;
     animation:slideDown .25s ease;
+    font-size:13px;
+    line-height:1.5;
+    color:var(--ink);
   }
-  @keyframes slideDown{from{opacity:0; transform:translateY(-8px);} to{opacity:1; transform:translateY(0);}}
-  .config-panel label{display:block; font-size:13px; margin-bottom:8px; color:var(--ink-soft); font-weight:600;}
-  .config-panel input[type=number]{
-    width:80px; padding:10px; border-radius:8px;
-    background:#fff; color:var(--ink);
-    border:1.5px solid var(--card-line); font:inherit; font-weight:700; text-align:center;
+  .info-panel h3{
+    margin:0 0 8px 0;
+    font-size:13px;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:.5px;
   }
-  .config-panel input:focus{outline:2px solid var(--gold); border-color:var(--gold);}
-  .config-panel .hint{font-size:11px; color:var(--ink-soft); font-style:italic; margin-top:6px;}
-
-  .auto-badge{
-    display:inline-flex; align-items:center; gap:6px;
-    background:linear-gradient(135deg,var(--gold),#a87a0b);
-    color:#fff; padding:4px 10px; border-radius:999px;
-    font-size:12px; font-weight:700; letter-spacing:.3px;
-    margin-left:8px;
+  .info-panel ol{
+    margin:0 0 8px 18px;
+    padding:0;
   }
-  .auto-badge .dot{
-    width:8px; height:8px; border-radius:50%; background:#fff;
-    animation:blink 1.2s ease-in-out infinite;
+  .info-panel li{margin-bottom:5px;}
+  .info-panel p{margin:0 0 6px 0; color:var(--ink-soft); font-size:12px;}
+  .info-panel .close-info{
+    margin-top:6px;
+    display:block;
   }
-  @keyframes blink{0%,100%{opacity:1;} 50%{opacity:.3;}}
-  .auto-badge.paused{background:#9e9e9e;}
-  .auto-badge.paused .dot{animation:none; opacity:.5;}
 
   @media (max-width:520px){
     .grid{grid-template-columns:repeat(6,1fr);}
-    .ball{width:118px;height:118px;font-size:54px;}
+    .ball{width:98px;height:98px;font-size:44px;}
     .cartro-board .cell{font-size:clamp(14px, 5vw, 20px);}
-    .corner-btns{top:10px; right:10px;}
-    .corner-btn{width:34px; height:34px; font-size:16px;}
+    .corner-btns{top:8px; right:8px;}
+    .corner-btn{width:32px; height:32px; font-size:15px;}
+    .auto-controls{width:100%;}
+    .auto-controls .auto-field{flex:1;}
   }
 </style>
 </head>
@@ -370,44 +517,52 @@
     <div class="card">
       <div class="corner-btns">
         <button class="corner-btn" id="btnVoice" title="Activar/silenciar veu">🔊</button>
+        <button class="corner-btn" id="btnFullscreen" title="Pantalla completa">⛶</button>
         <button class="corner-btn" id="btnRepeat" title="Repetir últim número">🔁</button>
-        <button class="corner-btn" id="btnConfig" title="Configurar mode automàtic">⚙️</button>
+        <button class="corner-btn" id="btnInfo" title="Instruccions del joc">i</button>
         <button class="corner-btn" id="btnReset" title="Reiniciar">↻</button>
       </div>
-      
-      <div class="current">
-        <div class="ball empty" id="ball">—</div>
-        <div class="chant-caption" id="chantCaption"></div>
-      </div>
-      <div class="row" style="justify-content:center; margin-top:4px;">
-        <button class="big" id="btnDraw">🎲 Cantar número</button>
-        <button class="big hidden" id="btnAutoToggle">⏸</button>
-      </div>
-      <div id="autoStatus" style="text-align:center; margin-top:10px;"></div>
 
-      <div id="configPanel" class="config-panel hidden">
-        <label for="intervalInput">Interval automàtic (segons, mínim 5):</label>
-        <div class="row">
-          <input type="number" id="intervalInput" min="5" max="120" value="8">
-          <button id="btnAutoStart" class="gold">▶ Iniciar automàtic</button>
-          <button id="btnAutoStop" class="ghost hidden">■ Aturar</button>
+      <div class="draw-col">
+        <div class="current">
+          <div class="ball empty" id="ball">—</div>
+          <div class="chant-caption" id="chantCaption"></div>
         </div>
-        <p class="hint">Els números es cantaran sols cada X segons.</p>
+
+        <div class="row" style="margin-top:2px;">
+          <button class="big" id="btnDraw">🎲 Cantar número</button>
+          <button class="gold" id="btnOpenBoard">🔢 Tauler 1–90</button>
+        </div>
+
+        <div class="auto-controls" style="margin-top:6px;">
+          <div class="auto-field">
+            <span>⏱</span>
+            <input type="number" id="intervalInput" min="5" max="120" value="8" title="Interval en segons (mínim 5)">
+            <span>s</span>
+          </div>
+          <button id="btnAutoStart" class="gold">▶ Automàtic</button>
+          <button id="btnAutoStop" class="ghost hidden">■ Aturar</button>
+          <button id="btnAutoPause" class="ghost hidden">⏸</button>
+        </div>
+        <div id="autoStatus" style="text-align:center; margin-top:4px;"></div>
+
+        <div class="history" id="history">
+          <span class="empty-msg">Encara no ha sortit cap número.</span>
+        </div>
       </div>
 
-      <div class="history" id="history">
-        <span class="empty-msg">Encara no ha sortit cap número.</span>
+      <div id="infoPanel" class="info-panel hidden">
+        <h3>Com es juga</h3>
+        <ol>
+          <li><strong>El mestre</strong> (tu) canta els números amb el botó <em>Cantar número</em> o activa l'<strong>automàtic</strong> perquè surtin sols cada X segons.</li>
+          <li>Pots obrir el <strong>Tauler 1–90</strong> en una finestra per veure quins números han sortit.</li>
+          <li>Els <strong>altres jugadors</strong> escanegen el seu <strong>QR</strong> amb el mòbil per obrir el seu cartró i van marcant els números que surten.</li>
+          <li>El <strong>mestre</strong> també té el seu propi cartró (Jugador 1) i pot marcar-lo manualment tocant les caselles.</li>
+          <li>Guanya qui completa abans una <strong>línia</strong> (5 en ratlla) o el <strong>quinto</strong> (les 3 línies / 15 números).</li>
+        </ol>
+        <p>Consells: pots silenciar la veu amb 🔊, posar pantalla completa amb ⛶, repetir l'últim cant amb 🔁 i reiniciar el sorteig amb ↻.</p>
+        <button class="ghost close-info" id="btnCloseInfo">Tancar instruccions</button>
       </div>
-    </div>
-
-    <div class="card">
-      <h2>
-        Tauler 1 – 90
-        <button class="toggle-btn" id="btnToggleBoard">
-          <span id="toggleIcon">▼</span> <span id="toggleText">Replegar</span>
-        </button>
-      </h2>
-      <div class="grid" id="board"></div>
     </div>
 
     <div class="card">
@@ -420,21 +575,30 @@
     </div>
 
     <div class="card">
-      <div class="row" style="margin-bottom:12px;">
+      <div class="row" style="margin-bottom:10px; justify-content:flex-start;">
         <h2 style="margin:0; border:none; padding:0;">Cartrons dels altres jugadors</h2>
         <div class="spacer"></div>
         <input id="numPlayers" type="number" min="1" max="29" value="3"
                title="Nombre de jugadors addicionals (sense comptar el mestre)"
-               style="width:76px; padding:10px; border-radius:10px; background:var(--paper-2); color:var(--ink); border:1.5px solid var(--card-line); font:inherit; text-align:center; font-weight:700;">
+               style="width:72px; padding:9px; border-radius:10px; background:var(--paper-2); color:var(--ink); border:1.5px solid var(--card-line); font:inherit; text-align:center; font-weight:700;">
         <button class="gold" id="btnGenCartrons">Generar cartrons + QR</button>
       </div>
-      <p class="empty-msg" style="margin:0 0 12px 0;">
+      <p class="empty-msg" style="margin:0 0 10px 0;">
         Tu ets el <strong>Jugador 1 (Mestre)</strong>. Els altres escanegen el QR amb el mòbil.
       </p>
       <div class="cartrons" id="cartronsList"></div>
     </div>
 
-    <footer>Fet amb ❤ per jugar al Quinto amb els amics · v6.5</footer>
+    <!-- Crèdits sense requadre + botó Ko-fi estàtic -->
+    <div class="credits-inline">
+      <p>Creat per <strong>regorllm</strong> · <a href="https://github.com/regorllm/quinto" target="_blank" rel="noopener noreferrer">github.com/regorllm/quinto</a></p>
+      <a class="kofi-btn" href="https://ko-fi.com/Y1F32C81VA" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/></svg>
+        Buy me a coffee
+      </a>
+    </div>
+
+    <footer>Fet amb ❤ per jugar al Quinto amb els amics · v7.0</footer>
   </div>
 
   <!-- =====================  MODE JUGADOR  ===================== -->
@@ -460,9 +624,28 @@
       </div>
     </div>
 
+    <div class="credits-inline">
+      <p>Creat per <strong>regorllm</strong> · <a href="https://github.com/regorllm/quinto" target="_blank" rel="noopener noreferrer">github.com/regorllm/quinto</a></p>
+      <a class="kofi-btn" href="https://ko-fi.com/Y1F32C81VA" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/></svg>
+        Buy me a coffee
+      </a>
+    </div>
+
     <footer>Bona sort! 🍀</footer>
   </div>
 
+</div>
+
+<!-- Modal del Tauler 1–90 -->
+<div id="boardModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="boardModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="boardModalTitle">Tauler 1 – 90</h3>
+      <button class="modal-close" id="btnCloseBoardModal" title="Tancar">✕</button>
+    </div>
+    <div class="grid" id="board"></div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -495,7 +678,7 @@ const CANTS_ESPECIALS = {
   15: "La nena bonica",
   22: "Parelleta d'ànecs",
   25: "Nadal",
-  69: "El més porc",
+  69: "el més guarro",
   88: "Les mamelles"
 };
 
@@ -647,6 +830,7 @@ function iniciarModeTauler(){
   $("modeTauler").classList.remove("hidden");
 
   const boardEl = $("board");
+  const boardModal = $("boardModal");
   const historyEl = $("history");
   const ballEl = $("ball");
   const chantCaptionEl = $("chantCaption");
@@ -735,6 +919,33 @@ function iniciarModeTauler(){
     toast(voiceEnabled ? "🔊 Veu activada" : "🔇 Veu silenciada");
   });
 
+  /* ---- Pantalla completa ---- */
+  $("btnFullscreen").addEventListener("click", ()=>{
+    const doc = document.documentElement;
+    if(!document.fullscreenElement){
+      if(doc.requestFullscreen){
+        doc.requestFullscreen().catch(() => toast("No s'ha pogut activar pantalla completa"));
+      } else if(doc.webkitRequestFullscreen){
+        doc.webkitRequestFullscreen();
+      }
+    } else {
+      if(document.exitFullscreen){
+        document.exitFullscreen();
+      } else if(document.webkitExitFullscreen){
+        document.webkitExitFullscreen();
+      }
+    }
+  });
+
+  function actualitzarBotoFullscreen(){
+    const isFs = !!document.fullscreenElement || !!document.webkitFullscreenElement;
+    $("btnFullscreen").textContent = isFs ? "🗗" : "⛶";
+    $("btnFullscreen").title = isFs ? "Sortir de pantalla completa" : "Pantalla completa";
+    document.body.classList.toggle("fs-mode", isFs);
+  }
+  document.addEventListener("fullscreenchange", actualitzarBotoFullscreen);
+  document.addEventListener("webkitfullscreenchange", actualitzarBotoFullscreen);
+
   $("btnReset").addEventListener("click", ()=>{
     if(!confirm("Segur que vols reiniciar el sorteig?")) return;
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -747,30 +958,52 @@ function iniciarModeTauler(){
     $("btnReset").classList.add("spin");
   });
 
-  const configPanel = $("configPanel");
-  const autoStatus = $("autoStatus");
-  const btnAutoToggle = $("btnAutoToggle");
-
-  $("btnConfig").addEventListener("click", ()=>{
-    configPanel.classList.toggle("hidden");
+  /* ---- Modal del Tauler 1–90 ---- */
+  function obrirModalBoard(){
+    boardModal.classList.remove("hidden");
+  }
+  function tancarModalBoard(){
+    boardModal.classList.add("hidden");
+  }
+  $("btnOpenBoard").addEventListener("click", obrirModalBoard);
+  $("btnCloseBoardModal").addEventListener("click", tancarModalBoard);
+  boardModal.addEventListener("click", (e)=>{
+    if(e.target === boardModal) tancarModalBoard();
   });
+  document.addEventListener("keydown", (e)=>{
+    if(e.key === "Escape" && !boardModal.classList.contains("hidden")){
+      tancarModalBoard();
+    }
+  });
+
+  /* ---- Panell d'informació/instruccions ---- */
+  const infoPanel = $("infoPanel");
+  $("btnInfo").addEventListener("click", ()=>{
+    infoPanel.classList.toggle("hidden");
+  });
+  $("btnCloseInfo").addEventListener("click", ()=>{
+    infoPanel.classList.add("hidden");
+  });
+
+  const autoStatus = $("autoStatus");
+  const btnAutoPause = $("btnAutoPause");
 
   function actualitzarAutoStatus(){
     if(autoTimer && !autoPaused){
       autoStatus.innerHTML = `<span class="auto-badge"><span class="dot"></span> Automàtic cada ${autoInterval}s</span>`;
-      btnAutoToggle.classList.remove("hidden");
-      btnAutoToggle.textContent = "⏸";
+      btnAutoPause.classList.remove("hidden");
+      btnAutoPause.textContent = "⏸";
       $("btnAutoStart").classList.add("hidden");
       $("btnAutoStop").classList.remove("hidden");
     } else if(autoTimer && autoPaused){
       autoStatus.innerHTML = `<span class="auto-badge paused"><span class="dot"></span> Pausat</span>`;
-      btnAutoToggle.classList.remove("hidden");
-      btnAutoToggle.textContent = "▶";
+      btnAutoPause.classList.remove("hidden");
+      btnAutoPause.textContent = "▶";
       $("btnAutoStart").classList.add("hidden");
       $("btnAutoStop").classList.remove("hidden");
     } else {
       autoStatus.innerHTML = "";
-      btnAutoToggle.classList.add("hidden");
+      btnAutoPause.classList.add("hidden");
       $("btnAutoStart").classList.remove("hidden");
       $("btnAutoStop").classList.add("hidden");
     }
@@ -787,7 +1020,6 @@ function iniciarModeTauler(){
       if(!cantarNumero()) aturarAuto();
     }, autoInterval * 1000);
     actualitzarAutoStatus();
-    configPanel.classList.add("hidden");
     toast(`▶ Automàtic: cada ${autoInterval}s`);
   }
 
@@ -799,18 +1031,10 @@ function iniciarModeTauler(){
 
   $("btnAutoStart").addEventListener("click", iniciarAuto);
   $("btnAutoStop").addEventListener("click", ()=>{ aturarAuto(); toast("■ Automàtic aturat"); });
-  btnAutoToggle.addEventListener("click", ()=>{
+  btnAutoPause.addEventListener("click", ()=>{
     if(!autoTimer) return;
     autoPaused = !autoPaused;
     actualitzarAutoStatus();
-  });
-
-  let boardCollapsed = false;
-  $("btnToggleBoard").addEventListener("click", ()=>{
-    boardCollapsed = !boardCollapsed;
-    boardEl.classList.toggle("hidden", boardCollapsed);
-    $("toggleIcon").textContent = boardCollapsed ? "▶" : "▼";
-    $("toggleText").textContent = boardCollapsed ? "Desplegar" : "Replegar";
   });
 
   /* ----- Generació de cartrons + QR ----- */
